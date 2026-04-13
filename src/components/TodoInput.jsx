@@ -1,12 +1,12 @@
-function TodoInput({input,setInput,addTodo}){
+function TodoInput({text,setText,handleAddTodo}){
     
 return(
     <div className="input-container">
-        <form onSubmit={addTodo}>
+        <form onSubmit={handleAddTodo}>
         <input placeholder="Add a Todo.."
         type="text"
-        value={input}
-        onChange={(e)=>setInput(e.target.value)}
+        value={text}
+        onChange={(e)=>setText(e.target.value)}
         required
         />
         <button type="submit">Add Task</button>

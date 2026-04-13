@@ -1,11 +1,73 @@
-import { useState ,useEffect} from 'react'
+import { useState ,useEffect,useReducer} from 'react'
 import TodoInput from './components/TodoInput'
-import TodoItem from './components/TodoItem'
+import TodoList from './components/TodoList'
 import './App.css'
 
 
 
 function App() {
+const initialState = {
+  todos:[]
+};
+//the reducer receives current state & the action that happened 
+// then returns a new state.
+function reducer(state,action){
+  switch(action.type){
+    case "add_todo":
+      return{
+        ...state,
+        todos:[
+          ...state.todos,
+          {
+            id: Date.now(),
+            text:action.payload,
+            done:false
+          }
+        ]
+      }
+      case "delete_todo":
+        return {
+          ...state, todos: state.todos.filter((todos)=>
+          todos.id!==action.payload)
+        };
+    default:
+      return state;
+  }
+}
+//connect the reducer to the component with useReducer
+const [state, dispatch]= useReducer(reducer,initialState);
+
+//local input state
+const[text, setText] = useState("");
+
+//create a handler function that sends the action to the reducer.
+const handleAddTodo = (e) =>{
+e.preventDefault();
+  if(!text.trim()) return;
+  dispatch({
+    type: "add_todo",
+    payload:text
+  });
+  setText("");
+};
+
+return (
+    <>
+    <h2>Todo List</h2>
+  
+     <TodoInput  text={text} setText={setText} handleAddTodo={handleAddTodo}/>
+   <TodoList todos={state.todos}  dispatch={dispatch} />
+    </>
+  )
+
+}
+
+ /* <TodoItem todos={todos}
+      removeTodo={removeTodo}
+       toggleTodo ={toggleTodo} 
+       />
+
+  /*<button  onClick={markAllCompleted}>All completed</button>
 const [todos, setTodos] = useState(() =>{
 
   const saved = localStorage.getItem("todos");
@@ -71,5 +133,6 @@ const markAllCompleted =() =>{
     </>
   )
 }
+  */
 
 export default App

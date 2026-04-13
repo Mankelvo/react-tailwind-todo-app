@@ -1,9 +1,10 @@
-function TodoItem({todos,  toggleTodo, removeTodo}){
-    return(
+function TodoItem({input, todos,  toggleTodo, removeTodo}){
+
+   /* return(
         <div>
         {todos.length>0 ?   <ul>
 {
-    todos.map((todo) => {
+   // todos.map((todo) => {}
         return (
             
             <li key={todo.id}>
@@ -31,5 +32,5 @@ function TodoItem({todos,  toggleTodo, removeTodo}){
         </div>
     )
 }
-
+*/
 export default TodoItem;
