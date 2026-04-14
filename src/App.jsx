@@ -1,4 +1,4 @@
-import { useState ,useEffect,useReducer} from 'react'
+import { useState, useRef ,useEffect,useReducer} from 'react'
 import TodoInput from './components/TodoInput'
 import TodoList from './components/TodoList'
 import './App.css'
@@ -6,6 +6,9 @@ import './App.css'
 
 
 function App() {
+
+  const inputRef =useRef();
+
 const initialState = {
   todos:[]
 };
@@ -24,12 +27,32 @@ function reducer(state,action){
             done:false
           }
         ]
-      }
+      };
       case "delete_todo":
         return {
           ...state, todos: state.todos.filter((todos)=>
           todos.id!==action.payload)
         };
+case "toggle_todo":
+        return {
+          ...state, 
+          todos: state.todos.map((todo)=>
+          todo.id===action.id
+        ? {...todo, done: !todo.done}
+        :todo
+        )
+        };
+      
+  
+case"check_todo":
+return{
+  ...state,
+  todos: state.todos.map((todo) =>
+  todo.id ===action.id?
+  {...todo, checked: !todo.checked}
+  :todo
+  )
+}
     default:
       return state;
   }
@@ -49,14 +72,15 @@ e.preventDefault();
     payload:text
   });
   setText("");
+  inputRef.current.focus()
 };
 
 return (
     <>
     <h2>Todo List</h2>
   
-     <TodoInput  text={text} setText={setText} handleAddTodo={handleAddTodo}/>
-   <TodoList todos={state.todos}  dispatch={dispatch} />
+     <TodoInput  text={text} setText={setText} handleAddTodo={handleAddTodo} inputRef={inputRef}/>
+   <TodoList todos={state.todos}  dispatch={dispatch}   />
     </>
   )
 
