@@ -1,4 +1,6 @@
-function TodoList({todos, dispatch}){
+
+
+function TodoList({todos,toggleTodo,deleteTodo, checkTodo}){
 return(
     <div>
         <ul>
@@ -15,20 +17,17 @@ return(
                 </span>
 
               <button
-              onClick = {() =>dispatch({
-                type: "toggle_todo", id:todo.id
-              })}
+                onClick = {toggleTodo}
               >Completed</button>
-                <button onClick={() =>
-                    dispatch({type:"delete_todo", payload: todo.id})
-                }
+                <button onClick={
+                   deleteTodo}
+                
                 >Delete</button>
+
                 <input
                type="checkbox"
                checked={todo.checked}
-               onChange ={()=>dispatch({
-                type: "checked", id: todo.id
-               })}
+               onChange ={checkTodo}
               
                 />
                </li>

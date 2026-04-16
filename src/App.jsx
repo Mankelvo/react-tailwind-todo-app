@@ -1,20 +1,37 @@
 import { useState, useRef ,useEffect,useReducer} from 'react'
 import TodoInput from './components/TodoInput'
 import TodoList from './components/TodoList'
+import useTodos from './components/useTodo'
 import './App.css'
 
 
 
 function App() {
+const {text,todos,addTodo, deleteTodo, toggleTodo, handleInputRef,setText} = useTodos();
 
-  const inputRef =useRef();
 
-const initialState = {
-  todos:[]
-};
+ return (
+  <div>
+    <TodoInput addTodo={addTodo}
+     setText={setText}
+     text={text}
+    />
+    <TodoList
+    todos={todos} addTodo={addTodo}
+
+    deleteTodo={deleteTodo}
+    toggleTodo={toggleTodo}
+    handleInputRef={handleInputRef}
+    />
+  
+  </div>
+ )
+}
+export default App
+
 //the reducer receives current state & the action that happened 
 // then returns a new state.
-function reducer(state,action){
+/*function reducer(state,action){
   switch(action.type){
     case "add_todo":
       return{
@@ -158,5 +175,3 @@ const markAllCompleted =() =>{
   )
 }
   */
-
-export default App
