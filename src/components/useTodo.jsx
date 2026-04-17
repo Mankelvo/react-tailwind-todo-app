@@ -96,7 +96,7 @@ return {
     toggleTodo,
     handleInputRef,
     setText,
-    checkTodo
+    checkTodo,
     inputRef
 
 };

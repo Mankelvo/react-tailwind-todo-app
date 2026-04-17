@@ -17,17 +17,18 @@ return(
                 </span>
 
               <button
-                onClick = {toggleTodo}
+                onClick = {()=>toggleTodo(todo.id)}
               >Completed</button>
-                <button onClick={
-                   deleteTodo}
+
+                <button onClick={()=>
+                   deleteTodo(todo.id)}
                 
                 >Delete</button>
 
                 <input
                type="checkbox"
                checked={todo.checked}
-               onChange ={checkTodo}
+               onChange ={()=>checkTodo(todo.id)}
               
                 />
                </li>
