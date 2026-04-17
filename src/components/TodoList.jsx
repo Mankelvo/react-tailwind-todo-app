@@ -1,8 +1,11 @@
 
 
-function TodoList({todos,toggleTodo,deleteTodo, checkTodo}){
+function TodoList({todos,toggleTodo,deleteTodo, checkTodo,resetTodo}){
 return(
     <div>
+   
+         <button onClick={resetTodo}
+                 >Reset Todo List </button>
         <ul>
            {
             todos.map((todo) =>(
@@ -31,6 +34,8 @@ return(
                onChange ={()=>checkTodo(todo.id)}
               
                 />
+
+
                </li>
             ))
            } 

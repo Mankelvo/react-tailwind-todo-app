@@ -51,6 +51,14 @@ text:action.payload
                             )
                         }
 
+                        case "reset_todo":
+                            return {
+                                ...state, 
+                                todos:[], 
+                                text:""
+                           
+                            }
+
                 
                     default:
                         return state;
@@ -88,6 +96,10 @@ const checkTodo = (id) => {
     dispatch({type:"check_todo", payload:id})
 }
 
+const resetTodo = () =>{
+    dispatch({type: "reset_todo"})
+}
+
 return {
     todos:state.todos,
     text: state.text,
@@ -97,6 +109,7 @@ return {
     handleInputRef,
     setText,
     checkTodo,
+    resetTodo,
     inputRef
 
 };

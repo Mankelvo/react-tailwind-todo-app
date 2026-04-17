@@ -7,7 +7,7 @@ import './App.css'
 
 
 function App() {
-const {text,todos,addTodo, deleteTodo, toggleTodo, handleInputRef,setText} = useTodos();
+const {text,todos,addTodo, deleteTodo, toggleTodo, handleInputRef,setText,resetTodo} = useTodos();
 
 
  return (
@@ -15,6 +15,7 @@ const {text,todos,addTodo, deleteTodo, toggleTodo, handleInputRef,setText} = use
     <TodoInput addTodo={addTodo}
      setText={setText}
      text={text}
+     
     />
     <TodoList
     todos={todos} addTodo={addTodo}
@@ -22,6 +23,7 @@ const {text,todos,addTodo, deleteTodo, toggleTodo, handleInputRef,setText} = use
     deleteTodo={deleteTodo}
     toggleTodo={toggleTodo}
     handleInputRef={handleInputRef}
+    resetTodo={resetTodo}
     />
   
   </div>
