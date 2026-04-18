@@ -2,14 +2,14 @@
 
 function TodoList({todos,toggleTodo,deleteTodo, checkTodo,resetTodo}){
 return(
-    <div>
+    <div style ={{display:"flex", flexDirection:"column"}}>
    
          <button onClick={resetTodo}
                  >Reset Todo List </button>
-        <ul>
+        <ul  style ={{display: "flex", gap:8, flexDirection:"column", padding:10}}>
            {
             todos.map((todo) =>(
-              <li key={todo.id} >
+              <li key={todo.id} style={{display:"flex", gap:9, justifyContent:"center"}} >
                 <span
                     style ={{
                         textDecoration: todo.done?

@@ -1,6 +1,17 @@
-import { useReducer,useRef } from "react";
+import { useEffect, useReducer,useRef } from "react";
+
+
+const getInitialTodos = () =>{
+    try{
+        const stored = localStorage.getItem("todos");
+        return stored? JSON.parse(stored): [];
+    }
+    catch{
+        return [];
+    }
+}
 const initialState = {
-    todos: [],
+    todos: getInitialTodos(),
     text:""
 };
 
@@ -68,7 +79,10 @@ text:action.payload
 //creating a custom hook
 function useTodos(){
 const[state,dispatch] =useReducer(reducer, initialState);
- const inputRef =useRef(null)
+ const inputRef =useRef(null);
+ useEffect(()=>{
+    localStorage.setItem("todos", JSON.stringify(state.todos))
+ },[state.todos]);
 const addTodo =(e) =>{
     e.preventDefault();
     const trimmedText = state.text.trim();
@@ -114,5 +128,9 @@ return {
 
 };
 
+
 };
+
+
+
 export default useTodos;

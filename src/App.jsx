@@ -9,7 +9,6 @@ import './App.css'
 function App() {
 const {text,todos,addTodo, deleteTodo, toggleTodo, handleInputRef,setText,resetTodo} = useTodos();
 
-
  return (
   <div>
     <TodoInput addTodo={addTodo}
