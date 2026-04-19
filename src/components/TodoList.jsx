@@ -27,7 +27,7 @@ return(
   rounded 
   md:px-6" onClick={resetTodo}
                  >Reset Todo List </button>
-        <ul  style ={{display: "flex", gap:8, flexDirection:"column", padding:10}}>
+        <ul className="flex flex-col gap-2 p-2">
            {
             todos.map((todo) =>(
               <li key={todo.id} style={{display:"flex", gap:9, justifyContent:"center"}} >
