@@ -30,7 +30,7 @@ return(
         <ul className="flex flex-col gap-2 p-2">
            {
             todos.map((todo) =>(
-              <li key={todo.id} style={{display:"flex", gap:9, justifyContent:"center"}} >
+              <li key={todo.id} className="flex items-center justify-between bg-gray-50 rounded-md px-3 py-2"  >
                 
                 {editingId===todo.id?(
                   <>
