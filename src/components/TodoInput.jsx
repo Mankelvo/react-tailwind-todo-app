@@ -4,7 +4,7 @@ function TodoInput({text, addTodo,inputRef, setText}){
   
 return(
     <div className="mb-4">
-        <form onSubmit={addTodo}
+        <form onSubmit={addTodo} className="flex gap-2"
         >
         <input  ref={inputRef}
         placeholder="Add a Todo.."
