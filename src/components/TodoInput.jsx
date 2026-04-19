@@ -12,6 +12,7 @@ return(
         value={text}
         onChange={(e)=>setText( e.target.value)}
         required
+        className="flex-1 px-3 py-2 border rounded-md outline-none focus:ring-2 focus:ring-blue-400"
         />
            <button type="submit">Add Task</button>
         </form>
