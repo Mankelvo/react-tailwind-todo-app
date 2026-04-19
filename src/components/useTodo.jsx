@@ -56,14 +56,7 @@ function reducer(state,action){
 text:action.payload
                     }
 
-                    case "check_todo":
-                        return {
-                            ...state, 
-                            todos: state.todos.map(todo =>todo.id ===payload.id?
-                                {...todo, checked: !todo.checked}:
-                                todo
-                            )
-                        }
+    
 
                         case "reset_todo":
                             return {
@@ -142,9 +135,6 @@ const setText = (text) =>
     dispatch({type:"set_text", payload:text})
 }
 
-const checkTodo = (id) => {
-    dispatch({type:"check_todo", payload:id})
-}
 
 const resetTodos = () =>{
     dispatch({type: "reset_todo"})
@@ -176,7 +166,6 @@ return {
     toggleTodo,
     handleInputRef,
     setText,
-    checkTodo,
     startEdit,
     setEditText,
     saveEdit,

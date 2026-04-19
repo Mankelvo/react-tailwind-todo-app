@@ -5,7 +5,6 @@ function TodoList({todos,
   editText,
   toggleTodo,
   deleteTodo,
-   checkTodo,
    resetTodo,
     startEdit,
     setEditText,
@@ -70,12 +69,7 @@ return(
                 
                 >Delete</button>
 
-                <input
-               type="checkbox"
-               checked={todo.checked}
-               onChange ={()=>checkTodo(todo.id)}
-              
-                />
+                
 
 
                </li>
