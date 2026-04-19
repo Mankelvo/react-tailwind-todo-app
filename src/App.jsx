@@ -1,3 +1,4 @@
+import React from 'react'
 import { useState, useRef ,useEffect,useReducer} from 'react'
 import TodoInput from './components/TodoInput'
 import TodoList from './components/TodoList'
@@ -7,22 +8,44 @@ import './App.css'
 
 
 function App() {
-const {text,todos,addTodo, deleteTodo, toggleTodo, handleInputRef,setText,resetTodo} = useTodos();
+const {text,
+  todos,
+  editingId,
+  editText,
+  addTodo,
+   deleteTodo,
+    toggleTodo,
+     handleInputRef,
+     setText,
+     resetTodos,
+     startEdit,
+     setEditText,
+     saveEdit,
+     cancelEdit,
+     
+    } = useTodos();
 
  return (
   <div>
+    <h2>Todo App</h2>
     <TodoInput addTodo={addTodo}
      setText={setText}
      text={text}
      
     />
     <TodoList
-    todos={todos} addTodo={addTodo}
-
+    todos={todos} 
+    addTodo={addTodo}
     deleteTodo={deleteTodo}
     toggleTodo={toggleTodo}
     handleInputRef={handleInputRef}
-    resetTodo={resetTodo}
+    resetTodo={resetTodos}
+    startEdit ={startEdit}
+    setEditText={setEditText}
+    saveEdit = {saveEdit}
+    cancelEdit={cancelEdit}
+    editText={editText}
+    editingId={editingId}
     />
   
   </div>

@@ -1,6 +1,22 @@
 
 
-function TodoList({todos,toggleTodo,deleteTodo, checkTodo,resetTodo}){
+function TodoList({todos,
+  editingId,
+  editText,
+  toggleTodo,
+  deleteTodo,
+   checkTodo,
+   resetTodo,
+    startEdit,
+    setEditText,
+    saveEdit,
+    cancelEdit,
+  })
+
+{
+  const handleEdit = (todo)=>{
+    startEdit(todo);
+  }
 return(
     <div style ={{display:"flex", flexDirection:"column"}}>
    
@@ -10,7 +26,20 @@ return(
            {
             todos.map((todo) =>(
               <li key={todo.id} style={{display:"flex", gap:9, justifyContent:"center"}} >
-                <span
+                
+                {editingId===todo.id?(
+                  <>
+                  <input
+                  value={editText}
+                  onChange={(e)=>setEditText(e.target.value)}
+                  />
+                  <button onClick={saveEdit}>Save</button>
+                    <button onClick={cancelEdit}>Cancel</button>
+
+                  </>
+                ): (
+                  <>
+                  <span
                     style ={{
                         textDecoration: todo.done?
                         "line-through" : "none"
@@ -18,6 +47,13 @@ return(
                     >
                       {todo.text}
                 </span>
+
+
+                  </>
+                )
+
+              }
+                <button onClick={()=>handleEdit(todo)}>Edit</button>
 
               <button
                 onClick = {()=>toggleTodo(todo.id)}
@@ -42,6 +78,7 @@ return(
         </ul>
     </div>
 )
+
 }
 
 export default TodoList;

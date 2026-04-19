@@ -12,7 +12,10 @@ const getInitialTodos = () =>{
 }
 const initialState = {
     todos: getInitialTodos(),
-    text:""
+    text:"",
+    editingId : null,//stores the id of the todo being edited
+    editText: ""// stores the text currently being type in the edit input
+
 };
 
 function reducer(state,action){
@@ -70,7 +73,40 @@ text:action.payload
                            
                             }
 
-                
+                                case "start_edit":
+                                    return {
+                                        ...state, 
+                                        editingId : action.payload.id,
+                                        editText: action.payload.text
+                                    }
+
+                                    case "set_edit_text":
+                                        return {
+                                            ...state,
+                                            editText: action.payload
+                                        }
+                                        case "save_edit":
+                                            return {
+                                                ...state,
+                                                todos: state.todos.map((todo)=>
+                                                todo.id===state.editingId
+                                                ?{...todo, text:state.editText}
+                                                :todo 
+                                            ),
+                                            editingId:null,
+                                            editText:""
+                                            };
+
+                                            case "cancel_edit":
+                                            return {
+                                                ...state,
+                                                editingId:null,
+                                                editText:""
+
+                                            };
+
+                                         
+
                     default:
                         return state;
     }
@@ -110,20 +146,42 @@ const checkTodo = (id) => {
     dispatch({type:"check_todo", payload:id})
 }
 
-const resetTodo = () =>{
+const resetTodos = () =>{
     dispatch({type: "reset_todo"})
 }
+
+const startEdit=(todo) =>{
+dispatch({type:"start_edit", payload:{id:todo.id, text:todo.text}})
+}
+
+const setEditText = (value)=>{
+    dispatch({type:"set_edit_text", payload:value})
+}
+
+const saveEdit = () => {
+    dispatch({type: "save_edit"})
+};
+const cancelEdit = () => {
+    dispatch({type:"cancel_edit"})
+};
+
 
 return {
     todos:state.todos,
     text: state.text,
+    editingId: state.editingId,
+    editText:state.editText,
        addTodo,
     deleteTodo,
     toggleTodo,
     handleInputRef,
     setText,
     checkTodo,
-    resetTodo,
+    startEdit,
+    setEditText,
+    saveEdit,
+    cancelEdit,
+    resetTodos,
     inputRef
 
 };
