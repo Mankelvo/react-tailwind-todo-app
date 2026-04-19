@@ -26,7 +26,7 @@ const {text,
     } = useTodos();
 
  return (
-  <div>
+  <div className="min-h-screen bg-gray-100 flex items-center justify-center">
     <h2>Todo App</h2>
     <TodoInput addTodo={addTodo}
      setText={setText}

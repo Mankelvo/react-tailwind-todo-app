@@ -20,7 +20,13 @@ function TodoList({todos,
 return(
     <div style ={{display:"flex", flexDirection:"column"}}>
    
-         <button onClick={resetTodo}
+         <button  className="bg-blue-500 
+  hover:bg-blue-600 
+  
+  text-white 
+  px-4 py-2 
+  rounded 
+  md:px-6" onClick={resetTodo}
                  >Reset Todo List </button>
         <ul  style ={{display: "flex", gap:8, flexDirection:"column", padding:10}}>
            {
