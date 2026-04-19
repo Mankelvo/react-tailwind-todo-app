@@ -3,7 +3,7 @@
 function TodoInput({text, addTodo,inputRef, setText}){
   
 return(
-    <div className="input-container">
+    <div className="mb-4">
         <form onSubmit={addTodo}
         >
         <input  ref={inputRef}
