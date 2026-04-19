@@ -17,7 +17,7 @@ function TodoList({todos,
     startEdit(todo);
   }
 return(
-    <div style ={{display:"flex", flexDirection:"column"}}>
+    <div className="flex flex-col gap-3">
    
          <button  className="bg-blue-500 
   hover:bg-blue-600 
