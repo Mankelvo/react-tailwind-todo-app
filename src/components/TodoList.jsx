@@ -25,17 +25,19 @@ return(
   text-white 
   px-4 py-2 
   rounded 
-  md:px-6" onClick={resetTodo}
+  md:px-6"
+   onClick={resetTodo}
                  >Reset Todo List </button>
+
         <ul className="flex flex-col gap-2 p-2">
            {
             todos.map((todo) =>(
               <li key={todo.id} className="flex items-center justify-between bg-gray-50 rounded-md px-3 py-2"  >
                 
                 {editingId===todo.id?(
-                  
-                  <>
                   <div className="flex gap-2 flex-1 ">
+      
+                  
                   <input
                   value={editText}
                   onChange={(e)=>setEditText(e.target.value) }
@@ -47,10 +49,12 @@ return(
                   >Save</button>
                     <button onClick={cancelEdit}
                     className="bg-gray-400 hover:bg-gray-500 text-white px-2 py-1 rounded-md text-sm"
-                    >Cancel</button>
+                    >Cancel
+                    </button>
+                    
                     </div>
 
-                  </>
+                
                   
                 ): (
                   <>
@@ -59,13 +63,7 @@ return(
                     >
                       {todo.text}
                 </span>
-
-
-                  </>
-                )
-
-              }
-              <div className="flex gap-2">
+<div className="flex gap-2">
                 <button onClick={()=>handleEdit(todo)}
                   className="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-md text-sm"
                   >Edit</button>
@@ -78,10 +76,16 @@ return(
                 <button onClick={()=>
                    deleteTodo(todo.id)}
                 className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-md text-sm"
-                >Delete</button>
+                >Delete
+                </button>
 
                 </div>
 
+                  </>
+                )
+              }
+              
+              
 
                </li>
             ))
