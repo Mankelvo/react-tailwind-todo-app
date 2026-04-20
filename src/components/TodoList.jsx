@@ -62,6 +62,7 @@ return(
 
               <button
                 onClick = {()=>toggleTodo(todo.id)}
+                className="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-md text-sm"
               >Completed</button>
 
                 <button onClick={()=>
