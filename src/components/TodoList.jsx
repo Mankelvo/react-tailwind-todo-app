@@ -45,10 +45,7 @@ return(
                 ): (
                   <>
                   <span
-                    style ={{
-                        textDecoration: todo.done?
-                        "line-through" : "none"
-                    }}
+                   className={todo.done? "line-through text-gray-400": "text-gray-800"}
                     >
                       {todo.text}
                 </span>
