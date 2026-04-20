@@ -33,7 +33,9 @@ return(
               <li key={todo.id} className="flex items-center justify-between bg-gray-50 rounded-md px-3 py-2"  >
                 
                 {editingId===todo.id?(
+                  
                   <>
+                  <div className="flex gap-2 flex-1 ">
                   <input
                   value={editText}
                   onChange={(e)=>setEditText(e.target.value) }
@@ -46,8 +48,10 @@ return(
                     <button onClick={cancelEdit}
                     className="bg-gray-400 hover:bg-gray-500 text-white px-2 py-1 rounded-md text-sm"
                     >Cancel</button>
+                    </div>
 
                   </>
+                  
                 ): (
                   <>
                   <span
