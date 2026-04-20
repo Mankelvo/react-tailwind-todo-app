@@ -55,7 +55,10 @@ return(
                 )
 
               }
-                <button onClick={()=>handleEdit(todo)}>Edit</button>
+              <div className="flex gap-2">
+                <button onClick={()=>handleEdit(todo)}
+                  className="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-md text-sm"
+                  >Edit</button>
 
               <button
                 onClick = {()=>toggleTodo(todo.id)}
@@ -66,7 +69,7 @@ return(
                 
                 >Delete</button>
 
-                
+                </div>
 
 
                </li>
