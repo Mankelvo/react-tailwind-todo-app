@@ -28,7 +28,7 @@ const {text,
  return (
   <div className="min-h-screen bg-gray-100 flex flex-col items-center justify-center">
     <div className="bg-white w-full max-w-md p-6 rounded-lg shadow-md">
-    <h2 className='text-2xl font-bold text-gray-800 mb-4'>Todo App</h2>
+    <h2 className='text-2xl font-bold text-gray-800 mb-4 text-center'>Todo App</h2>
     <TodoInput addTodo={addTodo}
      setText={setText}
      text={text}
