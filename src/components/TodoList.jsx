@@ -67,7 +67,7 @@ return(
 
                 <button onClick={()=>
                    deleteTodo(todo.id)}
-                
+                className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-md text-sm"
                 >Delete</button>
 
                 </div>
