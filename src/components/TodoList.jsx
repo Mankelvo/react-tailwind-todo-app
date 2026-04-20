@@ -36,10 +36,16 @@ return(
                   <>
                   <input
                   value={editText}
-                  onChange={(e)=>setEditText(e.target.value)}
-                  />
-                  <button onClick={saveEdit}>Save</button>
-                    <button onClick={cancelEdit}>Cancel</button>
+                  onChange={(e)=>setEditText(e.target.value) }
+                  className="flex-1 px-2 py-1 border rounded-md outline-none focus:ring-2 focus:ring-blue-400"
+                 />
+                
+                  <button onClick={saveEdit}
+                  className="bg-green-500 hover:bg-green-600 text-white px-2 py-1 rounded-md text-sm"
+                  >Save</button>
+                    <button onClick={cancelEdit}
+                    className="bg-gray-400 hover:bg-gray-500 text-white px-2 py-1 rounded-md text-sm"
+                    >Cancel</button>
 
                   </>
                 ): (
