@@ -20,12 +20,15 @@ return(
     <div className="flex flex-col gap-3">
    
          <button  className="bg-blue-500 
-  hover:bg-blue-600 
-  
+  hover:bg-blue-600   
   text-white 
   px-4 py-2 
   rounded 
-  md:px-6"
+  md:px-6
+  transition duration-200
+  transform 
+  scale-105
+  "
    onClick={resetTodo}
                  >Reset Todo List </button>
 
@@ -45,10 +48,10 @@ return(
                  />
                 
                   <button onClick={saveEdit}
-                  className="bg-green-500 hover:bg-green-600 text-white px-2 py-1 rounded-md text-sm transition duration-200"
+                  className="bg-green-500 hover:bg-green-600 text-white px-2 py-1 rounded-md text-sm transition duration-200 transform scale-105"
                   >Save</button>
                     <button onClick={cancelEdit}
-                    className="bg-gray-400 hover:bg-gray-500 text-white px-2 py-1 rounded-md text-sm transition duration-200"
+                    className="bg-gray-400 hover:bg-gray-500 text-white px-2 py-1 rounded-md text-sm transition duration-200 transform scale-105"
                     >Cancel
                     </button>
                     
@@ -65,17 +68,19 @@ return(
                 </span>
 <div className="flex gap-2">
                 <button onClick={()=>handleEdit(todo)}
-                  className="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-md text-sm transition duration-200"
+                
+                  className="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-md text-sm transition duration-200 transform scale-105 "
                   >Edit</button>
 
               <button
                 onClick = {()=>toggleTodo(todo.id)}
-                className="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-md text-sm transition duration-200"
-              >Completed</button>
+             
+                className="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-md text-sm transition duration-200 transform scale-105">
+              Completed</button>
 
                 <button onClick={()=>
                    deleteTodo(todo.id)}
-                className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-md text-sm transition duration-200"
+                className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-md text-sm transition duration-200 transform scale-105"
                 >Delete
                 </button>
 
