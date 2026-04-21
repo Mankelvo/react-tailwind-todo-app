@@ -160,7 +160,7 @@ const cancelEdit = () => {
     dispatch({type:"cancel_edit"})
 };
 
-const setFilter =() =>{
+const setFilter =(value) =>{
     dispatch({type:"set_filter", payload:value})
 }
 
@@ -170,6 +170,7 @@ return {
     text: state.text,
     editingId: state.editingId,
     editText:state.editText,
+    filter:state.filter,
        addTodo,
     deleteTodo,
     toggleTodo,
