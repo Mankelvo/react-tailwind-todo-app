@@ -45,10 +45,10 @@ return(
                  />
                 
                   <button onClick={saveEdit}
-                  className="bg-green-500 hover:bg-green-600 text-white px-2 py-1 rounded-md text-sm"
+                  className="bg-green-500 hover:bg-green-600 text-white px-2 py-1 rounded-md text-sm transition duration-200"
                   >Save</button>
                     <button onClick={cancelEdit}
-                    className="bg-gray-400 hover:bg-gray-500 text-white px-2 py-1 rounded-md text-sm"
+                    className="bg-gray-400 hover:bg-gray-500 text-white px-2 py-1 rounded-md text-sm transition duration-200"
                     >Cancel
                     </button>
                     
@@ -59,23 +59,23 @@ return(
                 ): (
                   <>
                   <span
-                   className={todo.done? "line-through text-gray-400": "text-gray-800"}
+                   className={todo.done? "line-through text-gray-400": "text-gray-800 transition duration-200"}
                     >
                       {todo.text}
                 </span>
 <div className="flex gap-2">
                 <button onClick={()=>handleEdit(todo)}
-                  className="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-md text-sm"
+                  className="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-md text-sm transition duration-200"
                   >Edit</button>
 
               <button
                 onClick = {()=>toggleTodo(todo.id)}
-                className="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-md text-sm"
+                className="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-md text-sm transition duration-200"
               >Completed</button>
 
                 <button onClick={()=>
                    deleteTodo(todo.id)}
-                className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-md text-sm"
+                className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-md text-sm transition duration-200"
                 >Delete
                 </button>
 
