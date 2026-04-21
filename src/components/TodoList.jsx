@@ -35,7 +35,7 @@ return(
         <ul className="flex flex-col gap-2 p-2">
            {
             todos.map((todo) =>(
-              <li key={todo.id} className="flex items-center justify-between bg-gray-50 rounded-md px-3 py-2"  >
+              <li key={todo.id} className="flex items-center justify-between bg-gray-50 rounded-md px-3 py-2 hover:bg-gray-100 shadow-md transition duration-200 ease-in-out transform hover:translate-y-0.5"  >
                 
                 {editingId===todo.id?(
                   <div className="flex gap-2 flex-1 ">
