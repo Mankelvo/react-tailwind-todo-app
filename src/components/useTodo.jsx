@@ -14,8 +14,8 @@ const initialState = {
     todos: getInitialTodos(),
     text:"",
     editingId : null,//stores the id of the todo being edited
-    editText: ""// stores the text currently being type in the edit input
-
+    editText: "",// stores the text currently being type in the edit input
+    filter: "all"
 };
 
 function reducer(state,action){
@@ -97,6 +97,11 @@ text:action.payload
                                                 editText:""
 
                                             };
+                                            case "set_filter":
+                                                return{
+                                                    ...state,
+                                                    filter:action.payload
+                                                }
 
                                          
 
@@ -155,6 +160,10 @@ const cancelEdit = () => {
     dispatch({type:"cancel_edit"})
 };
 
+const setFilter =() =>{
+    dispatch({type:"set_filter", payload:value})
+}
+
 
 return {
     todos:state.todos,
@@ -171,6 +180,7 @@ return {
     saveEdit,
     cancelEdit,
     resetTodos,
+    setFilter,
     inputRef
    
 
