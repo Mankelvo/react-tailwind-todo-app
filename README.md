@@ -23,8 +23,7 @@ A modern and responsive Todo application built with React and Tailwind CSS.
 - Custom Hooks
 
 ## Live Demo
-
-Coming soon 🚀
+https://react-tailwind-todo-app.vercel.app/
 
 ## Installation
 
