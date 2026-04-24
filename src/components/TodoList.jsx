@@ -10,15 +10,33 @@ function TodoList({todos,
     setEditText,
     saveEdit,
     cancelEdit,
+    filter,
+    setFilter
   })
 
 {
   const handleEdit = (todo)=>{
     startEdit(todo);
   }
+
+const filteredTodos = todos.filter((todo) =>{
+  if(filter === "active") return !todo.done;
+  if(filter === "completed") return todo.done;
+  return true;
+})
 return(
     <div className="flex flex-col gap-3">
-   
+
+      <div className="flex items-center justify-between gap-2">
+   <select
+    value={filter}
+    onChange ={(e)=>setFilter(e.target.value)}
+    className="w-36 bg-white border border-gray-300 text-gray-700 rounded-md px-4 py-2 text-sm shadow-sm outline-none focus:ring-blue-400 hover:border-blue-400 transition cursor-pointer"
+    >
+      <option value="all">All</option>
+       <option value="active">Active</option>
+        <option value="completed">Completed</option>
+   </select>
          <button  className="bg-blue-500 
   hover:bg-blue-600   
   text-white 
@@ -31,10 +49,10 @@ return(
   "
    onClick={resetTodo}
                  >Reset Todo List </button>
-
+</div>
         <ul className="flex flex-col gap-2 p-2">
            {
-            todos.map((todo) =>(
+            filteredTodos.map((todo) =>(
               <li key={todo.id} className="flex items-center justify-between bg-gray-50 rounded-md px-3 py-2 hover:bg-gray-100 shadow-md transition duration-200 ease-in-out transform hover:translate-y-0.5"  >
                 
                 {editingId===todo.id?(

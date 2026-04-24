@@ -21,6 +21,8 @@ const {text,
      setEditText,
      saveEdit,
      cancelEdit,
+     filter,
+     setFilter,
      inputRef
      
     } = useTodos();
@@ -48,6 +50,8 @@ const {text,
     cancelEdit={cancelEdit}
     editText={editText}
     editingId={editingId}
+    filter={filter}
+    setFilter={setFilter}
     />
   </div>
   </div>

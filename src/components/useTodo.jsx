@@ -161,7 +161,7 @@ const cancelEdit = () => {
 };
 
 const setFilter =(value) =>{
-    dispatch({type:"set_filter", payload:value})
+    dispatch({type:"set_filter", payload: value})
 }
 
 
